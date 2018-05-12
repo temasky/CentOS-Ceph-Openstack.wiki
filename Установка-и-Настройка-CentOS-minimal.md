@@ -2,6 +2,16 @@
 
 # Настройка Сети
 
+
+
+   IP         |  type
+------------- | -------------
+172.17.2.XX   | public network
+172.17.3.XX   | cluster network
+172.17.1.xx   | DNS
+
+
+
 ## 1. Редактируем конфиги устройств
 ```
 sudo vi /etc/sysconfig/network-scripts/ifcfg-eth0
@@ -61,7 +71,7 @@ DEVICE=br0
 ONBOOT=yes
 BOOTPROTO=static
 IPADDR=172.17.2.x1
-DNS1=172.17.1.10
+DNS1=172.17.1.xx
 GATEWAY=172.17.2.1
 NAME=br0
 PREFIX=24
