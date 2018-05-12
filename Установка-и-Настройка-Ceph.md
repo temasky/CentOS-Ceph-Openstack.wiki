@@ -10,7 +10,7 @@ sudo vi /etc/sudoers.d/cephadmin
 ```
 cephadmin ALL=(ALL:ALL) NOPASSWD: ALL
 ```
-## Устанавливаем ceph-deploy.
+## Установка ceph-deploy.
 ```
 sudo apt install ceph-deploy
 ```
