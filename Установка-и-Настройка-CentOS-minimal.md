@@ -137,7 +137,12 @@ PHYSDEV=bond0
 ZONE=public
 BRIDGE=br1
 ```
+----
+Перезагружаем службу сети
 
+```
+sudo systemctl restart network
+``` 
 
 
 
