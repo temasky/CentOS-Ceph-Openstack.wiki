@@ -53,4 +53,11 @@ sudo systemctl enable libvirtd.service openstack-nova-compute.service
 sudo systemctl start libvirtd.service openstack-nova-compute.service
 ```
 
+Если вы выполнили пункт 11, то проверка осуществляется командой
+```
+openstack compute service list
+```
+Вывод должен быть таким
+
+![](https://user-images.githubusercontent.com/32914555/40067319-9ab8a984-586e-11e8-88ca-6f3fef2bbbe8.png)
 
