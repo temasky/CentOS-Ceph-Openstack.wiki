@@ -309,10 +309,11 @@ enable_vxlan = False
 ...
 enable_security_group = True
 firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
-``
+```
 ## Настраиваем вычислительную службу для использования сетевой службы
 
 Редактируем файл `/etc/nova/nova.conf`
+
 ```
 [neutron]
 ...
