@@ -6,6 +6,7 @@ sudo yum install openstack-nova-compute
 ```
 [DEFAULT]
 ...
+my_ip = 172.17.2.XX
 enabled_apis = osapi_compute,metadata
 transport_url = rabbit://openstack:RABBIT_PASS@controller
 use_neutron = True
@@ -25,7 +26,6 @@ user_domain_name = Default
 project_name = service
 username = nova
 password = NOVA_PASS
-my_ip = 172.17.2.XX
 
 [vnc]
 ...
@@ -43,9 +43,16 @@ api_servers = http://controller:9292
 ...
 lock_path = /var/lib/nova/tmp
 
-[libvirt]
+[placement]
 ...
-virt_type = qemu
+os_region_name = RegionOne
+project_domain_name = Default
+project_name = service
+auth_type = password
+user_domain_name = Default
+auth_url = http://controller-virt:35357/v3
+username = placement
+password = PLACEMENT_PASS
 ```
 
 Завершите установку
