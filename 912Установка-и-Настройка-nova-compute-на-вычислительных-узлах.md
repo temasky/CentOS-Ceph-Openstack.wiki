@@ -8,15 +8,17 @@ sudo yum install openstack-nova-compute
 ...
 enabled_apis = osapi_compute,metadata
 transport_url = rabbit://openstack:RABBIT_PASS@controller
-auth_strategy = keystone
 use_neutron = True
 firewall_driver = nova.virt.firewall.NoopFirewallDriver
 
+[api]
+auth_strategy = keystone
+
 [keystone_authtoken]
 ...
-auth_uri = http://controller:5000
-auth_url = http://controller:35357
-memcached_servers = controller:11211
+auth_uri = http://controller-virt:5000
+auth_url = http://controller-virt:35357
+memcached_servers = controller-virt:11211
 auth_type = password
 project_domain_name = Default
 user_domain_name = Default
