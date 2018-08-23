@@ -6,9 +6,9 @@ mysql -u root -p
 ```
 ```
 MariaDB [(none)]>CREATE DATABASE neutron;
-MariaDB [(none)]>GRANT ALL PRIVILEGES ON neutron.* TO 'neutron'@'localhost' \
+MariaDB [(none)]>GRANT ALL PRIVILEGES ON neutron.* TO 'neutrondb'@'localhost' \
   IDENTIFIED BY 'NEUTRON_DBPASS';
-MariaDB [(none)]>GRANT ALL PRIVILEGES ON neutron.* TO 'neutron'@'%' \
+MariaDB [(none)]>GRANT ALL PRIVILEGES ON neutron.* TO 'neutrondb'@'%' \
   IDENTIFIED BY 'NEUTRON_DBPASS';
 ```
 >Заменяем NEUTRON_DBPASS
@@ -54,7 +54,7 @@ openstack service create --name neutron \
 Создайте конечные точки API для сервиса Сетей:
 ```
 openstack endpoint create --region RegionOne \
-  network public http://controller:9696
+  network public http://controller-virt:9696
 
 +--------------+----------------------------------+
 | Field        | Value                            |
@@ -71,7 +71,7 @@ openstack endpoint create --region RegionOne \
 +--------------+----------------------------------+
 
  openstack endpoint create --region RegionOne \
-  network internal http://controller:9696
+  network internal http://controller-virt:9696
 
 +--------------+----------------------------------+
 | Field        | Value                            |
@@ -88,7 +88,7 @@ openstack endpoint create --region RegionOne \
 +--------------+----------------------------------+
 
  openstack endpoint create --region RegionOne \
-  network admin http://controller:9696
+  network admin http://controller-virt:9696
 
 +--------------+----------------------------------+
 | Field        | Value                            |
@@ -126,9 +126,9 @@ notify_nova_on_port_data_changes = True
 
 [keystone_authtoken]
 ...
-auth_uri = http://controller:5000
-auth_url = http://controller:35357
-memcached_servers = controller:11211
+auth_uri = http://controller-virt:5000
+auth_url = http://controller-virt:35357
+memcached_servers = controller-virt:11211
 auth_type = password
 project_domain_name = Default
 user_domain_name = Default
@@ -138,7 +138,7 @@ password = NEUTRON_PASS
 
 [nova]
 ...
-auth_url = http://controller:35357
+auth_url = http://controller-virt:35357
 auth_type = password
 project_domain_name = Default
 user_domain_name = Default
@@ -215,8 +215,8 @@ metadata_proxy_shared_secret = UUIDGEN_REZ
 ```
 [neutron]
 ...
-url = http://controller:9696
-auth_url = http://controller:35357
+url = http://controller-virt:9696
+auth_url = http://controller-virt:35357
 auth_type = password
 project_domain_name = Default
 user_domain_name = Default
@@ -276,14 +276,14 @@ yum install openstack-neutron-linuxbridge ebtables ipset
 ```
 [DEFAULT]
 ...
-transport_url = rabbit://openstack:RABBIT_PASS@controller
+transport_url = rabbit://openstack:RABBIT_PASS@controller-virt
 auth_strategy = keystone
 
 [keystone_authtoken]
 ...
-auth_uri = http://controller:5000
-auth_url = http://controller:35357
-memcached_servers = controller:11211
+auth_uri = http://controller-virt:5000
+auth_url = http://controller-virt:35357
+memcached_servers = controller-virt:11211
 auth_type = password
 project_domain_name = Default
 user_domain_name = Default
@@ -317,8 +317,8 @@ firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
 ```
 [neutron]
 ...
-url = http://controller:9696
-auth_url = http://controller:35357
+url = http://controller-virt:9696
+auth_url = http://controller-virt:35357
 auth_type = password
 project_domain_name = Default
 user_domain_name = Default
