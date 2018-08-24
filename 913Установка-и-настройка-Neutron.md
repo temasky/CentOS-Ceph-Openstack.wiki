@@ -6,9 +6,9 @@ mysql -u root -p
 ```
 ```
 MariaDB [(none)]>CREATE DATABASE neutron;
-MariaDB [(none)]>GRANT ALL PRIVILEGES ON neutron.* TO 'neutrondb'@'localhost' \
+MariaDB [(none)]>GRANT ALL PRIVILEGES ON neutrondb.* TO 'neutrondb'@'localhost' \
   IDENTIFIED BY 'NEUTRON_DBPASS';
-MariaDB [(none)]>GRANT ALL PRIVILEGES ON neutron.* TO 'neutrondb'@'%' \
+MariaDB [(none)]>GRANT ALL PRIVILEGES ON neutrondb.* TO 'neutrondb'@'%' \
   IDENTIFIED BY 'NEUTRON_DBPASS';
 ```
 >Заменяем NEUTRON_DBPASS
@@ -113,13 +113,13 @@ yum install openstack-neutron openstack-neutron-ml2 \
 ```
 [database]
 ...
-connection = mysql+pymysql://neutron:NEUTRON_DBPASS@controller/neutron
+connection = mysql+pymysql://neutrondb:NEUTRON_DBPASS@controller-virt/neutron
 
 [DEFAULT]
 ...
 core_plugin = ml2
 service_plugins =
-transport_url = rabbit://openstack:RABBIT_PASS@controller
+transport_url = rabbit://openstack:RABBIT_PASS@controller-virt
 auth_strategy = keystone
 notify_nova_on_port_status_changes = True
 notify_nova_on_port_data_changes = True
