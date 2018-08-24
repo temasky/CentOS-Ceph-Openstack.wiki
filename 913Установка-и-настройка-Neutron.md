@@ -6,9 +6,9 @@ mysql -u root -p
 ```
 ```
 MariaDB [(none)]>CREATE DATABASE neutron;
-MariaDB [(none)]>GRANT ALL PRIVILEGES ON neutrondb.* TO 'neutrondb'@'localhost' \
+MariaDB [(none)]>GRANT ALL PRIVILEGES ON neutron.* TO 'neutrondb'@'localhost' \
   IDENTIFIED BY 'NEUTRON_DBPASS';
-MariaDB [(none)]>GRANT ALL PRIVILEGES ON neutrondb.* TO 'neutrondb'@'%' \
+MariaDB [(none)]>GRANT ALL PRIVILEGES ON neutron.* TO 'neutrondb'@'%' \
   IDENTIFIED BY 'NEUTRON_DBPASS';
 ```
 >Заменяем NEUTRON_DBPASS
