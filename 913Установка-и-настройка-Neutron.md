@@ -261,9 +261,6 @@ sudo systemctl enable neutron-server.service \
 sudo systemctl start neutron-server.service neutron-l3-agent.service\
   neutron-linuxbridge-agent.service neutron-dhcp-agent.service \
   neutron-metadata-agent.service neutron-l3-agent.service
-
-sudo  systemctl enable neutron-l3-agent.service
-sudo  systemctl start neutron-l3-agent.service
 ```
 
 # Установка и настройка на compute-node
