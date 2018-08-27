@@ -339,6 +339,17 @@ sudo systemctl start neutron-linuxbridge-agent.service
 ```
 
 # Решение проблемы с отсутствием сети на узлах
+
+Чтобы просмотреть список введенных напрямую правил использовать команду
+```
+firewall-cmd --get-all-rules --direct
+```
+Чтобы обеспечить сеть на узлах для виртуальных машин, нужно добавить правило:
 ```
 sudo firewall-cmd --permanent --direct --add-rule ipv4 filter FORWARD 0 -j ACCEPT
+```
+В случае работы с Linuxbridge и VXLAN на узле контроллера необходимо разрешить порт 8472/udp
+```
+firewall-cmd --add-port 8472/udp --permanent
+firewall-cmd --reload
 ```
