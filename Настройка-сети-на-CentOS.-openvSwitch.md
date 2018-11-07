@@ -18,7 +18,9 @@ systemctl disable NetworkManager
 systemctl stop NetworkManager
 ```
 Пример настройки физического интерфейса для коммутатора br-ext-main с MTU 9000:
-```cat /etc/sysconfig/network-scripts/ifcfg-eth0```
+```
+cat /etc/sysconfig/network-scripts/ifcfg-eth0
+```
 ```
 TYPE=OVSPort
 OVS_BRIDGE=br-ext-main
