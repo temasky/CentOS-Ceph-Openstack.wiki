@@ -60,5 +60,36 @@ PREFIX=24
 HOTPLUG="no"
 ZONE=public
 ```
+В случае необходимости настройки Bound интерфейсов, настраивать нужно по другому. Физические интерфейсы настраиваются как обычные сетевые интерфейсы, а bound настраивается как специальный интерфейс OpenvSwitch, но объединяющий эти интерфейсы.
+
+Пример настройки Bound интерфейса для OpenvSwitch объединяющего порты ```enp7s0f0``` и ```enp7s0f1```. В настройках bound интерфейсов MTU не указывается, а берется из настрйоки физических интерфейсов.
+```
+cat /etc/sysconfig/network-scripts/ifcfg-enp7s0f0
+```
+```
+TYPE=Ethernet
+DEVICE=enp7s0f0
+ONBOOT=yes
+MTU=9000
+ETHTOOL_OPTS="-K ${DEVICE} rx off tx off; -K ${DEVICE} tso off; -K ${DEVICE} gso off"
+ZONE=public
+```
+```
+cat /etc/sysconfig/network-scripts/ifcfg-bond0
+```
+```
+TYPE=OVSBond
+DEVICETYPE=ovs
+NAME=bond0
+DEVICE=bond0
+ONBOOT=yes
+BOOTPROTO=none
+OVS_BRIDGE=br-ext-main
+BOND_IFACES="enp7s0f0 enp7s0f1"
+OVS_OPTIONS="bond_mode=balance-tcp lacp=active"
+NOZEROCONF=yes
+HOTPUG=no
+```
+
 
 ip link set dev eth0.162 down && ip link delete eth0.162; ip link set dev eth0 down; systemctl restart network
