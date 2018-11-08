@@ -47,7 +47,7 @@ cd /root/watcher-dashboard/
 pip install dist/package.tar.gz dist/watcher-dashboard-0.0.0.tar.gz --no-deps
 ```
 
-Для приминения изменений перезапустить соответствующие сервисы
+Для применения изменений перезапустить соответствующие сервисы
 ```
 systemctl restart httpd memcached
 ```
