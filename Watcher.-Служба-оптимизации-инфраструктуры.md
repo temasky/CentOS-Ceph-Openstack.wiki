@@ -10,8 +10,16 @@ Watcher позволяет оптимизировать использовани
 Сами службы watcher доступны к установки из официального репозитория openstack, но cli клиент и плагин для Horizon необходимо устанавливать отдельно.
 
 ## Установка служб watcher ##
-
+```
 yum install -y python-watcher openstack-watcher-api openstack-watcher-applier openstack-watcher-common openstack-watcher-decision-engine
+```
+# Настройка параметров работы Watcher#
+
+# Запуск служб#
+```
+systemctl enable openstack-watcher-api.service   openstack-watcher-decision-engine.service   openstack-watcher-applier.service
+systemctl start openstack-watcher-api.service   openstack-watcher-decision-engine.service   openstack-watcher-applier.service
+```
 
 ## Установка cli клиента ##
 Cli клиент доступен к установке через python pip, но устанавливать его нужно без зависимостей, так как обновление зависимых пакетов может негативно сказаться на работе остальных компонентов.
