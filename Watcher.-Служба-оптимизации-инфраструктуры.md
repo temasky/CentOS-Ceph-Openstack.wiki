@@ -46,3 +46,8 @@ cp -rv enabled /usr/share/openstack-dashboard/openstack_dashboard/local/
 cd /root/watcher-dashboard/ 
 pip install dist/package.tar.gz dist/watcher-dashboard-0.0.0.tar.gz --no-deps
 ```
+
+Для приминения изменений перезапустить соответствующие сервисы
+```
+systemctl restart httpd memcached
+```
