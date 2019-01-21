@@ -28,7 +28,7 @@
 
 13.1. [Self-service на ovs и vxlan](https://github.com/temasky/CentOS-Ceph-Openstack/wiki/13.2-Self-service-network-%D0%B8-ovs)
 
-13.2. [Self-service на linuxbridge и vxlan](https://github.com/temasky/CentOS-Ceph-Openstack/wiki/13.1-Neutron-VXLAN)
+13.2. [Self-service на linuxbridge и vxlan](https://github.com/temasky/CentOS-Ceph-Openstack/wiki/13.1-Neutron-linuxbridge-VXLAN)
 
 14. [ Cinder Служба блочных ханилищ](https://github.com/temasky/CentOS-Ceph-Openstack/wiki/914.-Cinder---%D0%A1%D0%BB%D1%83%D0%B6%D0%B1%D0%B0-%D0%B1%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D1%85-%D1%85%D0%B0%D0%BD%D0%B8%D0%BB%D0%B8%D1%89)
 
