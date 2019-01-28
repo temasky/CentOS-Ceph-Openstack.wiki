@@ -1,5 +1,13 @@
 Для настройки сети на OpenvSwitch сначала необходимо установить нужные пакеты.
 
+
+Обычная
+```
+yum install https://rdoproject.org/repos/rdo-release.rpm
+yum install openvswitch
+```
+
+С dpdk 
 ```
 yum install -y dpdk-17.11.4-1.x86_64.rpm dpdk-devel-17.11.4-1.x86_64.rpm \
 openvswitch-selinux-policy-2.9.2-1.el7.noarch.rpm openvswitch-2.9.2-1.el7.x86_64.rpm
