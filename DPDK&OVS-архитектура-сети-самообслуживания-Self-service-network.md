@@ -10,4 +10,8 @@
 # yum install openvswitch-dpdk
 ```
 
+## Создаём виртуальный коммутатор
+```
+#ovs-vsctl add-br dpdk-br0 -- set bridge dpdk-br0 datapath_type=netdev
+```
 
