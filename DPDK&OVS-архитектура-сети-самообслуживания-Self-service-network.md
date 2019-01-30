@@ -7,6 +7,7 @@
 > * $ - user
 ```
 # yum install dpdk-17.11-15.el7.x86_64 dpdk-devel-17.11-15.el7.x86_64
+# yum install openvswitch-dpdk
 ```
 
 
