@@ -12,6 +12,29 @@
 
 ## Создаём виртуальный коммутатор
 ```
-#ovs-vsctl add-br dpdk-br0 -- set bridge dpdk-br0 datapath_type=netdev
+# ovs-vsctl add-br dpdk-br0 -- set bridge dpdk-br0 datapath_type=netdev
+```
+
+
+### Создаём мост 
+
+```
+# ovs-vsctl add-br dpdk-br -- set bridge dpdk-br datapath_type=netdev 
+```
+
+
+### Модифицируем ядро
+* Добавляем подгрузку модулей при старте системы в 
+```
+# vi /etc/modules-load.d/dpdk-ovs.conf
+
+uio_pci_generic
+uio
+virtio
+```
+```
+### Задаём драйвер управления для NIC по умолчанию
+```
+sudo driverctl set-override 0000:00:04.0 uio_pci_generic
 ```
 
