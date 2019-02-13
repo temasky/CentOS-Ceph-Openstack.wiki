@@ -8,22 +8,25 @@
 ```
 # yum install dpdk-17.11-15.el7.x86_64 dpdk-devel-17.11-15.el7.x86_64
 # yum install openvswitch-dpdk
+# yum install driverctl
 ```
 
-## Создаём виртуальный коммутатор
-```
-# ovs-vsctl add-br dpdk-br0 -- set bridge dpdk-br0 datapath_type=netdev
-```
-
-
-### Создаём мост 
+## Задаём количество 2048М-hugepage при запуске
 
 ```
-# ovs-vsctl add-br dpdk-br -- set bridge dpdk-br datapath_type=netdev 
+# echo COUNT > /sys/devices/system/node/node0/hugepages/hugepages-2048kB/nr_hugepages 
+# mount -t hugetlbfs nodev /mnt/huge/
+# vi /etc/fstab
+### Добавляем строку
+nodev /mnt/huge hugetlbfs defaults 0 0
+###
+
+# echo 'vm.nr_hugepages=COUNT' > /etc/sysctl.d/hugepages.conf
+# sysctl -w vm.nr_hugepages=COUNT
 ```
+>Заменяем COUNT на необходимое число страниц по 2МБ
 
-
-### Модифицируем ядро
+## Модифицируем ядро
 * Добавляем подгрузку модулей при старте системы в 
 ```
 # vi /etc/modules-load.d/dpdk-ovs.conf
@@ -32,9 +35,31 @@ uio_pci_generic
 uio
 virtio
 ```
-```
 ### Задаём драйвер управления для NIC по умолчанию
 ```
-sudo driverctl set-override 0000:00:04.0 uio_pci_generic
+sudo driverctl set-override BUS_ADDR uio_pci_generic
 ```
+
+## Добавляем поддержку dpdk в ovs
+```
+# ovs-vsctl --no-wait set Open_vSwitch . other_config:dpdk-init=true
+```
+
+
+## Создаём виртуальный коммутатор
+```
+# ovs-vsctl add-br dpdk-br0 -- set bridge dpdk-br0 datapath_type=netdev
+```
+
+### Создаём порт моста
+```
+ovs-vsctl add-port dpdk-br dpdk0 -- set Interface dpdk0 type=dpdk options:dpdk-devargs=BUS_ADDR
+```
+
+
+
+
+
+
+
 
