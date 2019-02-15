@@ -56,7 +56,15 @@ sudo driverctl set-override BUS_ADDR uio_pci_generic
 ovs-vsctl add-port dpdk-br dpdk0 -- set Interface dpdk0 type=dpdk options:dpdk-devargs=BUS_ADDR
 ```
 
+## Конфигурация neutron
 
+Необходимо добавить параметр openvswitch агента на всех узлах, где будет использоваться ovs
+
+``sudo vi /etc/neutron/plugins/ml2/openvswitch-agent.ini``
+
+```
+datapath_type = netdev
+```
 
 
 
