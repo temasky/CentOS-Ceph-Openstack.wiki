@@ -66,7 +66,18 @@ ovs-vsctl add-port dpdk-br dpdk0 -- set Interface dpdk0 type=dpdk options:dpdk-d
 datapath_type = netdev
 ```
 
+## Конфигурация libvirt
+меняем группу при запуска qemu 
+``#vi /etc/libvirt/qemu.com``
 
+```
+...
+
+group = "hugetlbfs"
+```
+```
+#chmod 772 /var/run/openvswitch
+```
 
 
 
