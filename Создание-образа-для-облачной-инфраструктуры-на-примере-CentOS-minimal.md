@@ -6,7 +6,7 @@
 4. Произвести установку ОС
 5. Установить пакет ``cloud-init`` 
 6. Настроить ``cloud-init`` и ОС
-
+7. Добавить Образ  в glance
 
 ## 1. Создание диска
 
@@ -160,3 +160,14 @@ system_info:
 
 
 ```
+## 7 Добавление образа в glance
+
+1. Изменяем тип образа
+```
+sudo qemu-img convert -f qcow2 -O raw /tmp/disk.qcow2 /tmp/disk.raw 
+```
+
+2. Загружаем в glance
+```
+openstack image create --disk-format raw --container-format bare --public --file /tmp/disk.raw NAME
+``` 
