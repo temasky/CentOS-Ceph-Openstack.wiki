@@ -56,4 +56,107 @@ sudo yum install cloud-init cloud-utils-growpart
 grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 
+### Конфигурация Cloud-init
 
+Редактируем файл `/etc/cloud/cloud.cfg`.
+Файл конфигурации использует язык разметки *yaml*
+
+```
+# добавляем группу
+groups:
+  - students
+
+# добавляем пользователя
+users:
+ - name: student
+   gecos: Bonch's student
+   groups: students
+   lock_passwd: false
+   passwd: $6$SALT$HASH
+# запись в sudoerc 
+   sudo: ALL=(ALL:ALL) NOPASSWD:ALL
+
+disable_root: 0
+# Возможность подключиться по паролю 
+ssh_pwauth:   1
+
+resize_rootfs: True
+disable_root: 0
+
+# Расширение корневого раздела. Можно так же указать через файл блочного устройства /dev/sdb
+growpat:
+  mode: auto
+  devices: ['/']
+
+datasource:
+ OpenStack:
+  metadata_urls: ["http://169.254.169.254"]
+  max_wait: -1
+  timeout: 10
+  retries: 5
+  apply_network_config: True
+
+
+mount_default_fields: [~, ~, 'auto', 'defaults,nofail,x-systemd.requires=cloud-init.service', '0', '2']
+resize_rootfs_tmp: /dev
+ssh_deletekeys:   0
+ssh_genkeytypes:  ~
+syslog_fix_perms: ~
+
+cloud_init_modules:
+ - disk_setup
+ - migrator
+ - bootcmd
+ - write-files
+ - growpart
+ - resizefs
+ - set_hostname
+ - update_hostname
+ - update_etc_hosts
+- rsyslog
+ - users-groups
+ - ssh
+
+cloud_config_modules:
+ - mounts
+ - locale
+ - set-passwords
+ - rh_subscription
+ - yum-add-repo
+ - package-update-upgrade-install
+ - timezone
+ - puppet
+ - chef
+ - salt-minion
+ - mcollective
+ - disable-ec2-metadata
+ - runcmd
+
+cloud_final_modules:
+ - rightscale_userdata
+ - scripts-per-once
+ - scripts-per-boot
+ - scripts-per-instance
+ - scripts-user
+ - ssh-authkey-fingerprints
+ - keys-to-console
+ - phone-home
+ - final-message
+ - power-state-change
+
+system_info:
+  default_user:
+    name: centos
+    lock_passwd: true
+    gecos: Cloud User
+    groups: [wheel, adm, systemd-journal]
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    shell: /bin/bash
+  distro: rhel
+  paths:
+    cloud_dir: /var/lib/cloud
+    templates_dir: /etc/cloud/templates
+  ssh_svcname: sshd
+
+
+```
