@@ -1,16 +1,12 @@
 Для настройки сети на OpenvSwitch сначала необходимо установить нужные пакеты.
 
 
-Обычная
+# Обычная установка и настройка(без DPDK)
+
 ```
 yum install https://rdoproject.org/repos/rdo-release.rpm
 yum install openvswitch
-```
 
-С dpdk 
-```
-yum install -y dpdk-17.11.4-1.x86_64.rpm dpdk-devel-17.11.4-1.x86_64.rpm \
-openvswitch-selinux-policy-2.9.2-1.el7.noarch.rpm openvswitch-2.9.2-1.el7.x86_64.rpm
 ```
 
 Далее необходимо запустить службу openvswitch и добавить её в автозапуск
@@ -101,3 +97,74 @@ HOTPUG=no
 
 
 ip link set dev eth0.162 down && ip link delete eth0.162; ip link set dev eth0 down; systemctl restart network
+
+Настройка OVS с DPDK(на примере адаптеров intel )
+
+Установка пакета openvswitch из репозитория RDO производится вместе с пакетом DPDK
+```
+yum install https://rdoproject.org/repos/rdo-release.rpm
+yum install openvswitch
+
+```
+Добавить модуль ядра для работы драйвера DPDK
+modprobe uio_pci_generic
+
+driverctl - утилита, управляющая драйверами устройств в linux.
+
+yum install -y driverctl
+
+Необходимо узнать адрес PCI шины устройства, которое нужно пробросить с помощью DPDK
+```
+driverctl -v list-devices | grep -i net
+```
+После того как необходимое устройство определено, необходимо заменить его драйвер на драйвер DPDK (в примере это устройство 0000:0b:00.0)
+```
+driverctl set-override 0000:0b:00.0 uio_pci_generic
+```
+Так же необходимо добавить модуль ядра в автозагрузку(дописать значение в файл /etc/modules-load.d/dpdk.conf)
+
+```
+cat <<EOF > /etc/modules-load.d/dpdk.conf
+uio_pci_generic
+EOF
+```
+
+Для корректной работы openvswitch потребуется добавить его в selinux.
+ 
+yum install policycoreutils-python
+
+grep ovsdb-server /var/log/audit/audit.log | audit2allow -M ovsdb-server
+semodule -i ovsdb-server.pp
+
+grep ovs-appctl /var/log/audit/audit.log | audit2allow -M ovs-appctl
+semodule -i ovs-appctl.pp
+
+vi /etc/default/grub
+grub2-mkconfig -o /boot/grub2/grub.cfg 
+reboot
+
+mount -t hugetlbfs nodev /mnt/huge
+driverctl --list
+
+ovs-vsctl add-bond br-dpdk dpdkbond p0 p1 lacp=active bond_mode=balance-tcp -- set Interface p0 type=dpdk options:dpdk-devargs=0000:0b:00.0     -- set Interface p1 type=dpdk options:dpdk-devargs=0000:0b:00.1
+
+ovs-vsctl set port dpdkbond lacp=active
+ovs-vsctl set port dpdkbond  bond_mode=balance-tcp
+ovs-appctl bond/show dpdkbond
+
+
+## openvswitch with selinux
+Необходимо установить утилиты для работы с selinux
+```
+yum install policycoreutils-python
+```
+Создать правило для базы данных openvswitch и применить его
+```
+grep ovsdb-server /var/log/audit/audit.log | audit2allow -M ovsdb-server
+semodule -i ovsdb-server.pp
+```
+Создать правило для утилиты управления openvswitch и применить его
+```
+grep ovs-appctl /var/log/audit/audit.log | audit2allow -M ovs-appctl
+semodule -i ovs-appctl.pp
+```
