@@ -129,22 +129,51 @@ uio_pci_generic
 EOF
 ```
 
-Для корректной работы openvswitch потребуется добавить его в selinux.
- 
-yum install policycoreutils-python
+### Запуск openvswitch
 
-grep ovsdb-server /var/log/audit/audit.log | audit2allow -M ovsdb-server
-semodule -i ovsdb-server.pp
-
-grep ovs-appctl /var/log/audit/audit.log | audit2allow -M ovs-appctl
-semodule -i ovs-appctl.pp
-
-vi /etc/default/grub
+Для запуска выполнить в консоли
+```
+systemctl enable openvswitch
+systemctl start openvswitch
+```
+Так как для работы openvswitch очень желательна поддержка больших таблиц памяти и наличие отдельно выделенного процессора, необходимо произвести некоторые изменения в загрузчике ядра(можно сделать это напрямую в системе, но примененеие этих параметров при загрузке создаст меньше проблем)
+Размер hugepages в linux стандартный и равен 2MB. Для того, чтобы просто задать количество таких страниц, то необходимо открыть файл ```/etc/default/grub``` и дописать в строку ```GRUB_CMDLINE_LINUX``` следующее:
+```
+hugepages=512 isolcpus=2-3"
+```
+Если же нужно изменить стандартный размер hugepages(например до 1GB, необходимо записать следующее)
+```
+default_hugepagesz=1G hugepagesz=1G hugepages=4
+```
+далее сохранить файл и скомпилировать grub.
+```
 grub2-mkconfig -o /boot/grub2/grub.cfg 
-reboot
+```
+Так же необходимо задать точку монтирования для hugepages. Для того, чтобы это происходило автоматически, нужно изменить файл ```/etc/fstab``` и добавить следующую строку:
+```
+nodev                   /mnt/huge               hugetlbfs       defaults        0 0 
+```
+и добавить директорию монтирования
+```
+mkdir /mnt/huge
+```
+После этого выполнить перезагрузку.
+Так же можно добавить эту точку монтирования на рабочей системе задав в консоли```mount -t hugetlbfs nodev /mnt/huge```.
 
-mount -t hugetlbfs nodev /mnt/huge
-driverctl --list
+Так же необходимо явно сказать openvswitch чтобы он использовал DPDK, а так же задать неоходимые для работы параметры(память и процессор)
+Для инициализации DPDK ввести:
+```
+ovs-vsctl --no-wait set Open_vSwitch . other_config:dpdk-init="true"
+```
+Для выделения конкретного процессора(в данном случае третьего) необходимо указать pmd-cpu-mask в формате битовой маски, записанной с конца в шестнадцатиричном виде(в данном примере это 00000100 в двоичной системе счисления и 4 в шестнадцатиричной) 
+```
+ovs-vsctl --no-wait set Open_vSwitch . other_config:pmd-cpu-mask=0x4
+```
+Так же необходимо указать, сколько памяти в мегабайтах с какого узла NUMA выделять(в данном случае с NUMA 0 1024мб)
+```
+ovs-vsctl --no-wait set Open_vSwitch . other_config:dpdk-socket-mem="1024,0"
+```
+
 
 ovs-vsctl add-bond br-dpdk dpdkbond p0 p1 lacp=active bond_mode=balance-tcp -- set Interface p0 type=dpdk options:dpdk-devargs=0000:0b:00.0     -- set Interface p1 type=dpdk options:dpdk-devargs=0000:0b:00.1
 
@@ -152,7 +181,7 @@ ovs-vsctl set port dpdkbond lacp=active
 ovs-vsctl set port dpdkbond  bond_mode=balance-tcp
 ovs-appctl bond/show dpdkbond
 
-
+Жй!
 ## openvswitch with selinux
 Необходимо установить утилиты для работы с selinux
 ```
