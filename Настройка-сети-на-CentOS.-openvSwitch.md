@@ -207,7 +207,7 @@ wget https://github.com/temasky/CentOS-Ceph-Openstack/raw/master/ovsdb-server.pp
 semodule -i ovs-vswitchd.pp
 semodule -i ovsdb-server.pp
 ```
-
+Так же это можно сделать вручную(есть вариант что не все события есть в логе, и разрешено будет не всё, из возможностей ovs)
 Для этого необходимо установить утилиты для работы с selinux
 ```
 yum install policycoreutils-python
