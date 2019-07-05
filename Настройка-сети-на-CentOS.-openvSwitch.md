@@ -207,8 +207,8 @@ semodule -i ovsdb-server.pp
 ```
 Создать правило для утилиты управления openvswitch и применить его
 ```
-grep ovs-appctl /var/log/audit/audit.log | audit2allow -M ovs-appctl
-semodule -i ovs-appctl.pp
+grep ovs-vswitchd /var/log/audit/audit.log | audit2allow -M ovs-vswitchd
+semodule -i ovs-vswitchd.pp
 ```
 ## Memory Distribution
 Может потребоваться в случае использования одного ядра на двухядерной системе. При двухядерной конфигурации на каждый из сокетов выделяется равное количество страниц, что приведет к тому что на из выделенного пула одному ядру будет доступна только половина выделенной памяти(это приведет к ошибке запуска ovs-vswitchd)
