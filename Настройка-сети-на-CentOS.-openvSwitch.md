@@ -107,8 +107,9 @@ yum install openvswitch
 
 ```
 Добавить модуль ядра для работы драйвера DPDK
+```
 modprobe uio_pci_generic
-
+```
 driverctl - утилита, управляющая драйверами устройств в linux.
 
 yum install -y driverctl
