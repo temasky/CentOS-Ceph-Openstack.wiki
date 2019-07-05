@@ -180,7 +180,10 @@ ovs-vsctl --no-wait set Open_vSwitch . other_config:dpdk-socket-mem="1024,0"
 После этого перезапустить openvswitch. Если перезапуск произошёл с ошибкой, то возможно проблема с выделением памяти NUMA ядрам. Решение здесь [Работа с одним ядром на двухядерной системе](https://github.com/temasky/CentOS-Ceph-Openstack/wiki/%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D1%81%D0%B5%D1%82%D0%B8-%D0%BD%D0%B0-CentOS.-openvSwitch#memory-distribution)
 
 Для добавления порта необходимо его указывать в виде адреса pci-шины с указанием типа dpdk: ```set Interface p0 type=dpdk options:dpdk-devargs=0000:0b:00.0```
-
+Пример добавления коммутатора
+```
+ovs-vsctl add-br br-dpdk -- set bridge br-dpdk datapath_type=netdev
+```
 Пример добавление lacp порта:
 ```
 ovs-vsctl add-bond br-dpdk dpdkbond p0 p1 lacp=active bond_mode=balance-tcp -- set Interface p0 type=dpdk options:dpdk-devargs=0000:0b:00.0     -- set Interface p1 type=dpdk options:dpdk-devargs=0000:0b:00.1
