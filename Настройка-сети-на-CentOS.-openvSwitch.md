@@ -269,7 +269,7 @@ fi
 
 reserve_pages()
 {
-	echo $1 > \$nodes_path/\$2/hugepages/hugepages-2048kB/nr_hugepages
+	echo \$1 > \$nodes_path/\$2/hugepages/hugepages-2048kB/nr_hugepages
 }
 
 reserve_pages number_of_pages node
