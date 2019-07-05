@@ -1,6 +1,3 @@
-Для настройки сети на OpenvSwitch сначала необходимо установить нужные пакеты.
-
-
 # Обычная установка и настройка(без DPDK)
 
 ```
@@ -207,4 +204,51 @@ semodule -i ovsdb-server.pp
 ```
 grep ovs-appctl /var/log/audit/audit.log | audit2allow -M ovs-appctl
 semodule -i ovs-appctl.pp
+```
+### Распределение памяти в случае использования одного ядра на двухядерной системе
+При двухядерной конфигурации на каждый из сокетов выделяется равное количество страниц, что приведет к тому что на из выделенного пула одному ядру будет доступна только половина выделенной памяти(это приведет к ошибке запуска ovs-vswitchd)
+
+Для того чтобы распределить страницы памяти вручную, необходимо указать их количество в системных файлах(node0 и node1)
+```
+cat /sys/devices/system/node/node0/hugepages/hugepages-2048kB/nr_hugepages
+```
+Для ручного измененеия необходимо выполнить:
+```
+echo 512 /sys/devices/system/node/node0/hugepages/hugepages-2048kB/nr_hugepages
+echo 0 /sys/devices/system/node/node0/hugepages/hugepages-2048kB/nr_hugepages
+```
+Так мы назначили 512 страниц по 2МБ первому сокету, и 0 второму. Но после перезапуска эти значения будут утеряны. Для их сохраненения необходимо создать службу и скрипт запуска.
+
+```
+[Unit]
+Description=HugeTLB Gigantic Pages Reservation
+DefaultDependencies=no
+Before=dev-hugepages.mount
+ConditionPathExists=/sys/devices/system/node
+ConditionKernelCommandLine=hugepagesz=1G
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/systemd/hugetlb-reserve-pages.sh
+```
+
+```
+[Install]
+WantedBy=sysinit.target
+
+#!/bin/sh
+
+nodes_path=/sys/devices/system/node/
+if [ ! -d $nodes_path ]; then
+	echo "ERROR: $nodes_path does not exist"
+	exit 1
+fi
+
+reserve_pages()
+{
+	echo $1 > $nodes_path/$2/hugepages/hugepages-1048576kB/nr_hugepages
+}
+
+reserve_pages **number_of_pages** **node***
 ```
