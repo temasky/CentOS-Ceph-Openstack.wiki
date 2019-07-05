@@ -103,7 +103,7 @@ ip link set dev eth0.162 down && ip link delete eth0.162; ip link set dev eth0 d
 Установка пакета openvswitch из репозитория RDO производится вместе с пакетом DPDK
 ```
 yum install https://rdoproject.org/repos/rdo-release.rpm -y
-yum install openvswitch driverctl -y
+yum install openvswitch driverctl libibverbs -y
 
 driverctl - утилита, управляющая драйверами устройств в linux.
 
