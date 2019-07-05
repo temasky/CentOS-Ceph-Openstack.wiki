@@ -98,7 +98,7 @@ HOTPUG=no
 
 ip link set dev eth0.162 down && ip link delete eth0.162; ip link set dev eth0 down; systemctl restart network
 
-# Настройка OVS с DPDK(на примере адаптеров intel )
+# Настройка OVS с DPDK(на примере адаптеров intel 82576)
 
 Установка пакета openvswitch из репозитория RDO производится вместе с пакетом DPDK
 ```
