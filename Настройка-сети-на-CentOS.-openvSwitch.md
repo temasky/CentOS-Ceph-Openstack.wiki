@@ -102,17 +102,18 @@ ip link set dev eth0.162 down && ip link delete eth0.162; ip link set dev eth0 d
 
 Установка пакета openvswitch из репозитория RDO производится вместе с пакетом DPDK
 ```
-yum install https://rdoproject.org/repos/rdo-release.rpm
-yum install openvswitch
+yum install https://rdoproject.org/repos/rdo-release.rpm -y
+yum install openvswitch driverctl -y
+
+driverctl - утилита, управляющая драйверами устройств в linux.
 
 ```
 Добавить модуль ядра для работы драйвера DPDK
 ```
 modprobe uio_pci_generic
 ```
-driverctl - утилита, управляющая драйверами устройств в linux.
 
-yum install -y driverctl
+
 
 Необходимо узнать адрес PCI шины устройства, которое нужно пробросить с помощью DPDK
 ```
