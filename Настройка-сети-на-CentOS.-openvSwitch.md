@@ -174,16 +174,25 @@ ovs-vsctl --no-wait set Open_vSwitch . other_config:pmd-cpu-mask=0x4
 ovs-vsctl --no-wait set Open_vSwitch . other_config:dpdk-socket-mem="1024,0"
 ```
 
+Перед добавлением портов dpdk в openvswitch необходимо решить проблемы с доступом к системным файлам, потому что при запуске openvswitch производит обращение к самим устройтсвам файлов, на что прав ему может не хватать. Для этого нужно чтобы openvswitch запускался от имени root. чтобы это сделать, необходимо открыть файл ```/etc/sysconfig/openvswitch```. И изменить/добавить строчку ```OVS_USER_ID="root:root"```
 
+После этого перезапустить openvswitch.
+
+Для добавления порта необходимо его указывать в виде адреса pci-шины с указанием типа dpdk: ```set Interface p0 type=dpdk options:dpdk-devargs=0000:0b:00.0```
+
+Пример добавление lacp порта:
+```
 ovs-vsctl add-bond br-dpdk dpdkbond p0 p1 lacp=active bond_mode=balance-tcp -- set Interface p0 type=dpdk options:dpdk-devargs=0000:0b:00.0     -- set Interface p1 type=dpdk options:dpdk-devargs=0000:0b:00.1
-
+```
+Так же, для lacp необходимо указать следующие параметры:
+```
 ovs-vsctl set port dpdkbond lacp=active
 ovs-vsctl set port dpdkbond  bond_mode=balance-tcp
 ovs-appctl bond/show dpdkbond
+```
 
-Жй!
 ## openvswitch with selinux
-Необходимо установить утилиты для работы с selinux
+В случае ошибки с запуском openvswitch при включенном selinux, нужно добавить разрешения для работы модулей openvswitch. Для этого необходимо установить утилиты для работы с selinux
 ```
 yum install policycoreutils-python
 ```
