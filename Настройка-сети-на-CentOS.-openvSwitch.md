@@ -199,8 +199,8 @@ ovs-appctl bond/show dpdkbond
 В случае ошибки с запуском openvswitch при включенном selinux, нужно добавить разрешения для работы модулей openvswitch. 
 Самым простым способом является скачивание с репозитория данного проекта модулей selinux
 ```
-curl -O https://github.com/temasky/CentOS-Ceph-Openstack/raw/master/ovs-vswitchd.pp
-curl -O https://github.com/temasky/CentOS-Ceph-Openstack/raw/master/ovsdb-server.pp
+curl -O -L https://github.com/temasky/CentOS-Ceph-Openstack/raw/master/ovs-vswitchd.pp
+curl -O -L https://github.com/temasky/CentOS-Ceph-Openstack/raw/master/ovsdb-server.pp
 ```
 Дальше эти модули необходимо установить:
 ```
