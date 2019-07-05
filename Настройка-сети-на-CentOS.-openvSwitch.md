@@ -218,25 +218,30 @@ echo 512 /sys/devices/system/node/node0/hugepages/hugepages-2048kB/nr_hugepages
 echo 0 /sys/devices/system/node/node0/hugepages/hugepages-2048kB/nr_hugepages
 ```
 Так мы назначили 512 страниц по 2МБ первому сокету, и 0 второму. Но после перезапуска эти значения будут утеряны. Для их сохраненения необходимо создать службу и скрипт запуска.
+Сначала необходимо создать юнит, запускающийся при старте системы, и запусающий скрипт перезаписи параметров.
 
 ```
+cat <<EOF > /usr/lib/systemd/system/hugetlb-gigantic-pages.service
 [Unit]
 Description=HugeTLB Gigantic Pages Reservation
 DefaultDependencies=no
 Before=dev-hugepages.mount
 ConditionPathExists=/sys/devices/system/node
-ConditionKernelCommandLine=hugepagesz=1G
+
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/usr/lib/systemd/hugetlb-reserve-pages.sh
-```
 
-```
 [Install]
 WantedBy=sysinit.target
+EOF
+```
 
+далее необходимо создать сам скрипт.
+```
+cat <<EOF > /usr/lib/systemd/hugetlb-reserve-pages.sh
 #!/bin/sh
 
 nodes_path=/sys/devices/system/node/
@@ -250,5 +255,18 @@ reserve_pages()
 	echo $1 > $nodes_path/$2/hugepages/hugepages-1048576kB/nr_hugepages
 }
 
-reserve_pages **number_of_pages** **node***
+reserve_pages number_of_pages node
+EOF
+```
+
+В скрипте необходимо указать reserve_pages(последняя строчка) для каждого узла. Например
+```
+reserve_pages 512 node0
+reserve_pages 0 node1
+```
+
+Далее, необходимо новый юнит добавить в автозагрузку, а скрипту дать права на исполненеие.
+```
+systemctl enable hugetlb-gigantic-pages
+chmod +x /usr/lib/systemd/hugetlb-reserve-pages.sh
 ```
