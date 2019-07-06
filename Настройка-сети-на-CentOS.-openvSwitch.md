@@ -127,15 +127,9 @@ cat <<EOF > /etc/modules-load.d/dpdk.conf
 uio_pci_generic
 EOF
 ```
+Если на системе не отключен selinux, см. раздел [Настройка Selinux](https://github.com/temasky/CentOS-Ceph-Openstack/wiki/%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D1%81%D0%B5%D1%82%D0%B8-%D0%BD%D0%B0-CentOS.-openvSwitch#openvswitch-with-selinux) этой главы
 
-### Запуск openvswitch
 
-Для запуска выполнить в консоли
-```
-systemctl enable openvswitch
-systemctl start openvswitch
-```
-* Если при запуске службы появляется ошибка, см. раздел [Настройка Selinux](https://github.com/temasky/CentOS-Ceph-Openstack/wiki/%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D1%81%D0%B5%D1%82%D0%B8-%D0%BD%D0%B0-CentOS.-openvSwitch#openvswitch-with-selinux) этой главы
 
 Так как для работы openvswitch очень желательна поддержка больших таблиц памяти и наличие отдельно выделенного процессора, необходимо произвести некоторые изменения в загрузчике ядра(можно сделать это напрямую в системе, но примененеие этих параметров при загрузке создаст меньше проблем)
 Размер hugepages в linux стандартный и равен 2MB. Для того, чтобы просто задать количество таких страниц, то необходимо открыть файл ```/etc/default/grub``` и дописать в строку ```GRUB_CMDLINE_LINUX``` следующее:
@@ -161,7 +155,15 @@ mkdir /mnt/huge
 После этого выполнить перезагрузку.
 Так же можно добавить эту точку монтирования на рабочей системе задав в консоли```mount -t hugetlbfs nodev /mnt/huge```.
 
-Так же необходимо явно сказать openvswitch чтобы он использовал DPDK, а так же задать неоходимые для работы параметры(память и процессор)
+### Запуск openvswitch
+
+Для запуска выполнить в консоли
+```
+systemctl enable openvswitch
+systemctl start openvswitch
+```
+
+Ннеобходимо явно сказать openvswitch чтобы он использовал DPDK, а так же задать неоходимые для работы параметры(память и процессор)
 Для инициализации DPDK ввести:
 ```
 ovs-vsctl --no-wait set Open_vSwitch . other_config:dpdk-init="true"
