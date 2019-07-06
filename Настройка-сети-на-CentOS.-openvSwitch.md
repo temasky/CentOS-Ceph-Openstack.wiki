@@ -289,3 +289,12 @@ reserve_pages 0 node1
 systemctl enable hugetlb-gigantic-pages
 chmod +x /usr/lib/systemd/hugetlb-reserve-pages.sh
 ```
+# Полезные команды
+Отключить интерфейс
+```
+ovs-ofctl mod-port {BRIDGE} {physical port} down
+```
+например
+```
+ovs-ofctl mod-port br-dpdk p1 down
+```
