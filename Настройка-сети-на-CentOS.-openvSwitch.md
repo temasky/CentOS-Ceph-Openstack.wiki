@@ -290,11 +290,27 @@ systemctl enable hugetlb-gigantic-pages
 chmod +x /usr/lib/systemd/hugetlb-reserve-pages.sh
 ```
 # Полезные команды
-Отключить интерфейс
+### Отключить интерфейс
 ```
 ovs-ofctl mod-port {BRIDGE} {physical port} down
 ```
 например
 ```
 ovs-ofctl mod-port br-dpdk p1 down
+```
+### Выставить MTU
+```
+ovs-vsctl set int {physical port} mtu_request={REQUIRED MTU}
+```
+например
+```
+ovs-vsctl set int p0 mtu_request=9000
+```
+### Просмотр всей информации о интерфейсе
+```
+ovs-vsctl list int {physical port}
+```
+например
+```
+ovs-vsctl list int p0
 ```
