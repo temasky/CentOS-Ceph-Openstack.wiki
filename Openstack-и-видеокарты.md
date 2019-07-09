@@ -1,0 +1,27 @@
+# Openstack имеет возможность создавать инстансы с подключённой к ним видеокартой
+
+Для этого необходимо 
+
+* 1 Создать алиас на на нужную нам видеокарту(ы)
+в  /etc/nova/nova.conf
+```
+[pci]
+alias = { "vendor_id":"VENDOR_ID", "product_id":"PRODUCT_ID", "device_type":"type-PF", "name":"new_alias" }
+
+[filter_scheduler]
+enabled_filters = RetryFilter, AvailabilityZoneFilter, ComputeFilter, ComputeCapabilitiesFilter, ImagePropertiesFilter, ServerGroupAntiAffinityFilter, ServerGroupAffinityFilter, PciPassthroughFilter
+available_filters = nova.scheduler.filters.all_filters
+```
+
+* 2 На узлах с картами
+в  /etc/nova/nova.conf
+```
+[pci]
+passthrough_whitelist = { "vendor_id": "VENDOR_ID", "product_id": "PRODUCT_ID" }
+```
+
+* 3 Задать параметры flavor'у
+
+```
+openstack flavor set flavor_name --property "pci_passthrough:alias"="new_alias:COUNT_DEV"
+```
