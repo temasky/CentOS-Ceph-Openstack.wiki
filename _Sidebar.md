@@ -35,4 +35,4 @@
 
 15. [ Dashboard](https://github.com/temasky/CentOS-Ceph-Openstack/wiki/15.-Dashboard)
 
-16. [Watcher. Служба оптимизации](https://github.com/temasky/CentOS-Ceph-Openstack/wiki/16. Watcher.-%D0%A1%D0%BB%D1%83%D0%B6%D0%B1%D0%B0-%D0%BE%D0%BF%D1%82%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8-%D0%B8%D0%BD%D1%84%D1%80%D0%B0%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D1%8B)
+16. [Watcher. Служба оптимизации](https://github.com/temasky/CentOS-Ceph-Openstack/wiki/16.-Watcher.-%D0%A1%D0%BB%D1%83%D0%B6%D0%B1%D0%B0-%D0%BE%D0%BF%D1%82%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8-%D0%B8%D0%BD%D1%84%D1%80%D0%B0%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D1%8B)
