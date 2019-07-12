@@ -39,4 +39,4 @@
 
 
 
-[Заметки] [ Dashboard](https://#)
+[Заметки] [ Dashboard](#)
