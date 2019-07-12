@@ -13,7 +13,7 @@ enabled_filters = RetryFilter, AvailabilityZoneFilter, ComputeFilter, ComputeCap
 available_filters = nova.scheduler.filters.all_filters
 ```
 
-* 2 На узлах с картами
+* 2 На узлах с картами настроить nova-compute для взаимодействия с nova-scheduler
 в  /etc/nova/nova.conf
 ```
 [pci]
@@ -25,3 +25,5 @@ passthrough_whitelist = { "vendor_id": "VENDOR_ID", "product_id": "PRODUCT_ID" }
 ```
 openstack flavor set flavor_name --property "pci_passthrough:alias"="new_alias:COUNT_DEV"
 ```
+
+> COUNT_DEV количество устройств
