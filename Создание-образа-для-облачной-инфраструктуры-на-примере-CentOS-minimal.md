@@ -49,7 +49,7 @@ sudo yum install cloud-init cloud-utils-growpart
 
 `sudo vi /etc/default/grub`
 
-В строке `GRUB_CMDLINE_LINUX` необходимо удалить **rhgb**  **quiet** и добавить **console=tty0** **console=ttyS0,115200n8**
+В строке `GRUB_CMDLINE_LINUX` необходимо удалить **rhgb**  **quiet** и добавить **console=tty0** **console=ttyS0,115200n8** т.к. именно к этой консоли будет привязан монитор получаемый *dashboard'oм*
 
 Затем перезаписать grub файл
 ```
@@ -73,7 +73,7 @@ users:
    groups: students
    lock_passwd: false
    passwd: $6$SALT$HASH
-# запись в sudoerc 
+# запись в sudoerc.
    sudo: ALL=(ALL:ALL) NOPASSWD:ALL
 
 disable_root: 0
@@ -162,7 +162,7 @@ system_info:
 ```
 ## 7 Добавление образа в glance
 
-1. Изменяем тип образа
+1. Изменяем формат образа
 ```
 sudo qemu-img convert -f qcow2 -O raw /tmp/disk.qcow2 /tmp/disk.raw 
 ```
