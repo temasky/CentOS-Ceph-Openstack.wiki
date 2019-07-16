@@ -15,7 +15,7 @@ sudo yum install edk2.git-ovmf-x64 -y
 ```
 После этого в каталоге ``/usr/share/edk2.git/ovmf-x64/`` должны появиться прошивки и переменные для них 
 
-3. Прошивке необходимо хранить переменные для каждой ВМ, для этого в конфигурации libvirt'a можно пропоисать следующее 
+3. Прошивке необходимо хранить переменные для каждой ВМ, для этого в конфигурации libvirt'a можно пропоисать следующее */etc/libvirt/qemu.conf*
 ```
 nvram = [
 "/usr/share/edk2.git/ovmf-x64/OVMF-pure-efi.fd:/usr/share/edk2.git/ovmf-x64/OVMF_VARS-pure-efi.fd",
