@@ -7,15 +7,21 @@ Openstack ипользует libvirt для создания экземпляр�
 # Необходимые условия для работы видеокарты в гостевой Windows10
 
 
-1. ```qemu... -cpu ... kvm=off,hv_vendor_id=Some_Cofe```
+1. ```qemu... -cpu ... kvm=off,hv_vendor_id=Some_Coffee ```
 2. Чипсет VM должен быть один из q35(проверено на pc-q35-rhel7.6.0).Все возможные можно просмотреть так:
 ```
 virsh capabilities | grep machine
 ```
-3. OC должна быть установленна с UEFI. И ВМ,соответственно, запускалась с UEFI
+3. В XML VM параметр, скрывающий от гостя виртуализацию
+```
+ <kvm>
+   <hidden state='on'/>
+ </kvm>
+```
+4. OC должна быть установленна с UEFI. И ВМ,соответственно, запускалась с UEFI
 
 # Восможности Openstack
-Образу Glance можно задать свойтва на [запуск с UEFI](https://github.com/temasky/CentOS-Ceph-Openstack/wiki/%5B%D0%97%D0%B0%D0%BC%D0%B5%D1%82%D0%BA%D0%B0-0003%5D%D0%A3%D1%82%D1%81%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B8-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-OVMF(UEFI),-Openstack-UEFI) а как же задать чипсет создаваемой вм ``hw_machine_type=x86_64=pc-q35-rhel7.6.0`` и задать kvm=off
+Образу Glance можно задать свойтва на [запуск с UEFI](https://github.com/temasky/CentOS-Ceph-Openstack/wiki/%5B%D0%97%D0%B0%D0%BC%D0%B5%D1%82%D0%BA%D0%B0-0003%5D%D0%A3%D1%82%D1%81%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B8-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-OVMF(UEFI),-Openstack-UEFI) а как же задать чипсет создаваемой вм ``hw_machine_type=x86_64=pc-q35-rhel7.6.0`` и задать  ``img_hide_hypervisor_id=true`` для добавления в XML *``<hidden state='on'/>``*
 
 * При создании
 ```
@@ -33,3 +39,4 @@ openstack image create --property hw_machine_type=x86_64=pc-q35-rhel7.6.0
 ...
 hw_machine_type= x86_64=q35
 ```
+
