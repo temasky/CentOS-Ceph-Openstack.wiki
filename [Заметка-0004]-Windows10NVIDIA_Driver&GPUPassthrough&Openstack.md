@@ -25,11 +25,11 @@ virsh capabilities | grep machine
 
 * При создании
 ```
-openstack image create --property hw_machine_type=x86_64=pc-q35-rhel7.6.0 ...
+openstack image create --property hw_machine_type=x86_64=pc-q35-rhel7.6.0 --property img_hide_hypervisor_id=true ...
 ```
 * Изменение уже существующего
 ```
-openstack image create --property hw_machine_type=x86_64=pc-q35-rhel7.6.0
+openstack image create --property hw_machine_type=x86_64=pc-q35-rhel7.6.0 --property img_hide_hypervisor_id=true
 ```
 
 Так же в конфиге nova на вычислительных узлах можно указать чипсет по умолчанию
