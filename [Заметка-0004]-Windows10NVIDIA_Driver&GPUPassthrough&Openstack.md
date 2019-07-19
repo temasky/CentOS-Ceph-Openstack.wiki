@@ -26,3 +26,10 @@ openstack image create --property hw_machine_type=x86_64=pc-q35-rhel7.6.0 ...
 openstack image create --property hw_machine_type=x86_64=pc-q35-rhel7.6.0
 ```
 
+Так же в конфиге nova на вычислительных узлах можно указать чипсет по умолчанию
+``vi /etc/nova/nova.conf``
+```
+[libvirt]
+...
+hw_machine_type= x86_64=q35
+```
