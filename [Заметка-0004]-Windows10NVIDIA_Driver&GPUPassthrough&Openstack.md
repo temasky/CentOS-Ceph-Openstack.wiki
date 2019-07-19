@@ -47,7 +47,7 @@ hw_machine_type= x86_64=q35
 1. Перемещаем файл ``qemu-kvm`` в ``qemu-kvm.origin``. На cemtos он находится по пути ``/usr/libexec/qemu-kvm``
 2. На место qemu-kvm ставим [скрипт](#) и даём права на исполнение
 ```
-# chmod +x /usr/libexec/qemu-kvm
+# chmod 755 /usr/libexec/qemu-kvm
 ```
 3. Перезагружаем libvirt
 ```
