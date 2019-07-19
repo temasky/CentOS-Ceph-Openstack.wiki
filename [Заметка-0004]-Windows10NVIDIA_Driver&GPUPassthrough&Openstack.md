@@ -40,3 +40,17 @@ openstack image create --property hw_machine_type=x86_64=pc-q35-rhel7.6.0 --prop
 hw_machine_type= x86_64=q35
 ```
 
+## Openstack не в силах
+
+Для выполнения необходимого пункта 1
+
+1. Перемещаем файл ``qemu-kvm`` в ``qemu-kvm.origin``. На сентосе он по пути ``/usr/libexec/qemu-kvm``
+2. На место qemu-kvm ставим [скрипт](#) и даём права на исполнение
+```
+# chmod +x /usr/libexec/qemu-kvm
+```
+3. Перезагружаем libvirt
+```
+# systemctl restart libvirtd
+```
+ 
