@@ -141,9 +141,15 @@ hugepages=512 isolcpus=2-3
 default_hugepagesz=1G hugepagesz=1G hugepages=4
 ```
 далее сохранить файл и скомпилировать grub.
+Без UEFI
 ```
 grub2-mkconfig -o /boot/grub2/grub.cfg 
 ```
+С UEFI
+```
+grub2-mkconfig -o /boot/efi/EFI/centos/grub.cfg 
+```
+
 Так же необходимо задать точку монтирования для hugepages. Для того, чтобы это происходило автоматически, нужно изменить файл ```/etc/fstab``` и добавить следующую строку:
 ```
 nodev                   /mnt/huge               hugetlbfs       defaults        0 0 
