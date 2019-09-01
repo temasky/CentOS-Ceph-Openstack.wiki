@@ -45,7 +45,7 @@ hw_machine_type= x86_64=q35
 Для выполнения необходимого пункта 1
 
 1. Перемещаем файл ``qemu-kvm`` в ``qemu-kvm.origin``. На cemtos он находится по пути ``/usr/libexec/qemu-kvm``
-2. На место qemu-kvm ставим [скрипт](#) и даём права на исполнение
+2. На место qemu-kvm ставим [скрипт](https://github.com/temasky/CentOS-Ceph-Openstack/blob/master/qemu-kvm) и даём права на исполнение
 ```
 # chmod 755 /usr/libexec/qemu-kvm
 ```
