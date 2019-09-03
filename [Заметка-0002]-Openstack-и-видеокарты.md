@@ -13,7 +13,7 @@ lspci -n | grep [.*:.*] | awk 'BEGIN{print "PCI_BUSS VEND:PROD"}{print $1"  "$3}
 в  /etc/nova/nova.conf
 ```
 [pci]
-alias = { "vendor_id":"VENDOR_ID", "product_id":"PRODUCT_ID", "device_type":"type-PF", "name":"new_alias" }
+alias = { "vendor_id":"VENDOR_ID", "product_id":"PRODUCT_ID", "device_type":"type-PCI", "name":"new_alias" }
 
 [filter_scheduler]
 enabled_filters = RetryFilter, AvailabilityZoneFilter, ComputeFilter, ComputeCapabilitiesFilter, ImagePropertiesFilter, ServerGroupAntiAffinityFilter, ServerGroupAffinityFilter, PciPassthroughFilter
