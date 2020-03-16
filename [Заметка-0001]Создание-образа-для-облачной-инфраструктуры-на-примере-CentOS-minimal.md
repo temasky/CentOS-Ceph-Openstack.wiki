@@ -174,7 +174,7 @@ openstack image create --disk-format raw --container-format bare --public --file
 
 # Обнуление состояния cloud-init
 
-При изменении образа с настроенным cloud-init. Необходимо удалить папку, которую создаёт cloud-init при первом включении, для того что бы cloud-init отрабатывал в вновь созданных ВМ.
+При изменении образа с настроенным cloud-init. Необходимо удалить папку, которую создаёт cloud-init при первом включении, для того что бы cloud-init отрабатывал в созданных из образа ВМ.
 ```
 rm -rf /var/lib/cloud
 ```
