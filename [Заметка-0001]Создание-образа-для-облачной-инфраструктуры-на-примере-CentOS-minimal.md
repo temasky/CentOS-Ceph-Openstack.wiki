@@ -171,3 +171,7 @@ sudo qemu-img convert -f qcow2 -O raw /tmp/disk.qcow2 /tmp/disk.raw
 ```
 openstack image create --disk-format raw --container-format bare --public --file /tmp/disk.raw NAME
 ``` 
+
+# Обнуление состояния cloud-init
+
+rm -rf /var/lib/cloud
